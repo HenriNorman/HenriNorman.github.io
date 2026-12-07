@@ -12,6 +12,7 @@ import { AppContext, type ToastAction } from '@/appContext'
 import { audio, type ChimeKind } from '@/audio'
 import { sections, type SectionId } from '@/data'
 import { useLocalStorage, prefersReducedMotion } from '@/hooks'
+import Experience from '@/components/Experience'
 
 interface Toast { id: number; msg: string; action?: ToastAction }
 
@@ -136,10 +137,11 @@ export default function App() {
       <Nav active={active} />
       <main className="wrap">
         <Hero />
-        <About />
+        <Experience />
         <Work />
         <Stack />
         <Contact />
+        <About />
       </main>
       <Footer />
       {toastState && (

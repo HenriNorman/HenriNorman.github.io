@@ -47,7 +47,7 @@ export default function Hero() {
             senior backend / full-stack developer
           </p>
           <p className="hero-sub rv" data-reveal style={{ '--d': '.3s' } as React.CSSProperties}>
-            four years of go, django &amp; laravel — scalable, secure, cloud-native backends
+            2 years of go, django &amp; laravel — scalable, secure, cloud-native backends
             with a glossy sky on top. team lead with fullstack reach; the chrome dragon
             below guards exactly-once side effects.
           </p>
@@ -77,7 +77,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <a className="cue" href="#about" onClick={() => chime('tap')}>↓ about</a>
+      <a className="cue" href="#experience" onClick={() => chime('tap')}>↓ experience</a>
     </section>
   )
 }

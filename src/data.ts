@@ -15,6 +15,18 @@ export interface Project {
   featured?: boolean
 }
 
+export interface ExperienceEntry {
+  id: string
+  role: string
+  org: string
+  mode: string
+  period: string
+  stack: string[]
+  summary: string
+  specs: [string, string][]
+  footnote?: string
+}
+
 export const projects: Project[] = [
   {
     id: 'gregport',
@@ -112,18 +124,43 @@ export const seedNotes: Note[] = [
   { id: 's3', n: 'aero_fan_2004', w: 'a go backend with a vista dream skin. the future we were promised.', t: '17:26' },
 ]
 
+export const experience: ExperienceEntry[] = [
+  {
+    id: 'upwork',
+    role: 'Backend Engineer',
+    org: 'Upwork',
+    mode: 'freelancing',
+    period: '02/2024 → 09/2026',
+    stack: ['Laravel', 'Golang', 'Django', 'REST APIs', 'MySQL / PostgreSQL', 'Redis', 'Docker', 'GitHub', 'AWS'],
+    summary:
+      'backend systems for client-facing products — application services connecting internal data, customer workflows and external integrations, delivered end-to-end across ~20 contracts for international clients.',
+    specs: [
+      ['apis', 'REST APIs with explicit request validation, authentication/authorization and structured error responses over clean controller → service → repository layers.'],
+      ['pipelines', 'integration jobs pulling and normalizing external API data into internal models; queued background workers with idempotent processing and reconciliation so retries never created duplicate records.'],
+      ['infra', 'SQL-backed data for accounts, product configuration and operational records; Redis caching and task queues, Docker environments, GitHub CI and AWS deploys with production logging and monitoring.'],
+      ['ownership', 'traced production discrepancies end-to-end — source APIs, transformation logic, database state, downstream services; reviewed changes and shaped decisions on service boundaries, retry behaviour and data ownership.'],
+    ],
+    footnote: 'upwork record closed with the account (regional platform restrictions) — the experience remains.',
+  },
+]
+
 export const sections = [
   { id: 'sky', label: 'sky' },
-  { id: 'about', label: 'about' },
+  { id: 'experience', label: 'experience' },
   { id: 'work', label: 'work' },
   { id: 'stack', label: 'stack' },
   { id: 'contact', label: 'contact' },
+  { id: 'about', label: 'about' },
 ] as const
 export type SectionId = (typeof sections)[number]['id']
-
 export const identity = {
   name: 'Odai Dhiab',
   role: 'Senior Backend / Full-Stack Developer',
+  freelance: {
+     label: 'freelance · 2023–2025',
+     line: '20 projects · international clients · Go / Django / Laravel',
+     note: 'Upwork account closed due to regional platform restrictions.',
+  },
   email: 'odaidhiab@gmail.com',
   phone: '+963 990 468 546',
   phoneHref: 'tel:+963990468546',

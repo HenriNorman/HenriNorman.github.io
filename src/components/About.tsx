@@ -14,7 +14,7 @@ export default function About() {
       <div className="about-grid">
         <div className="side">
           <div className="sec-head rv" data-reveal>
-            <span className="sec-idx">01</span>
+            <span className="sec-idx">05</span>
             <h2 className="sec-title">about</h2>
             <span className="sec-meta">the resident</span>
           </div>
@@ -31,6 +31,11 @@ export default function About() {
             <p className="edu">{identity.education}</p>
             <p className="edu dim">{identity.gpa}</p>
             <div className="now-row" style={{ marginTop: 6 }}><span className="mono dim">locale</span><span className="mono dim">regional settings</span></div>
+            <div className="now-card glass rv" data-reveal style={{ '--d': '.34s' } as React.CSSProperties}>
+              <div className="now-row"><span className="mono dim">freelance</span><span className="mono">2023 → 2025</span></div>
+              <p className="edu">{identity.freelance.line}</p>
+              <p className="edu dim">{identity.freelance.note}</p>
+            </div>
             {locale.map((l) => (
               <div className="skill" key={l.name}>
                 <div className="skill-top"><span>{l.name}</span><span className="mono pct">{l.label}</span></div>
